@@ -10,8 +10,14 @@ interface SectionHeaderProps {
 export function SectionHeader({ title, description, className, center = false }: SectionHeaderProps) {
   return (
     <div className={cn("mb-10", { "text-center": center }, className)}>
-      <h2 className="text-3xl md:text-4xl font-serif text-text-dark mb-4">{title}</h2>
-      {description && <p className="text-muted-text text-lg max-w-2xl mx-auto">{description}</p>}
+      <span
+        className={cn("mb-4 block h-1 w-14 rounded-full bg-campfire-gold", { "mx-auto": center })}
+        aria-hidden="true"
+      />
+      <h2 className="mb-3 text-5xl text-text-dark md:text-7xl">{title}</h2>
+      {description && (
+        <p className={cn("max-w-2xl text-lg text-muted-text", { "mx-auto": center })}>{description}</p>
+      )}
     </div>
   );
 }

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { DM_Serif_Display, Manrope } from "next/font/google";
+import { DM_Serif_Display, Manrope, Barlow_Condensed } from "next/font/google";
 import "./globals.css";
 import { InquiryProvider } from "@/lib/context/InquiryContext";
 
@@ -7,6 +7,12 @@ const dmSerif = DM_Serif_Display({
   weight: "400",
   subsets: ["latin"],
   variable: "--font-dm-serif",
+});
+
+const barlow = Barlow_Condensed({
+  weight: ["600", "700", "800"],
+  subsets: ["latin"],
+  variable: "--font-barlow",
 });
 
 const manrope = Manrope({
@@ -35,7 +41,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${dmSerif.variable} ${manrope.variable} antialiased min-h-screen flex flex-col pb-16 md:pb-0`}>
+      <body className={`${dmSerif.variable} ${manrope.variable} ${barlow.variable} antialiased min-h-screen flex flex-col pb-16 md:pb-0`}>
         <InquiryProvider>
           <Navbar />
           <main className="flex-1">

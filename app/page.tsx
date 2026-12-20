@@ -7,6 +7,7 @@ import { CampsiteCard } from "@/components/cards/CampsiteCard";
 import { ProductCard } from "@/components/cards/ProductCard";
 import { TripCard } from "@/components/cards/TripCard";
 import { HowItWorksStepCard } from "@/components/cards/HowItWorksStepCard";
+import { HeroSearch } from "@/components/ui/HeroSearch";
 import { Map, ShieldCheck, Compass, MessageCircle } from "lucide-react";
 
 // Data imports
@@ -27,57 +28,49 @@ const gearCategories = [
 ];
 
 export default function Home() {
+  const regions = Array.from(new Set(campsites.map((c) => c.region || "Other")));
   return (
     <div className="flex flex-col w-full">
       {/* 1. Hero */}
-      <section className="relative w-full min-h-[90vh] flex flex-col items-center justify-center pt-20 pb-32">
+      <section className="relative -mt-24 flex min-h-[100svh] w-full flex-col items-center justify-end overflow-hidden bg-forest-black pb-16 pt-40 md:pb-24">
         <SafeImage
           src="/images/hero/fun-in-the-wild.jpg"
-          alt="Camping in Kenya"
+          alt="A tent glowing at golden hour in the Kenyan wilderness"
           fallbackName="Sucre Bushworks"
           fill
           className="object-cover"
           priority
         />
-        <div className="absolute inset-0 bg-hero-gradient" />
-        
-        <div className="relative z-10 container mx-auto px-4 text-center">
-          <h1 className="text-6xl md:text-8xl font-serif text-surface-light mb-6 drop-shadow-lg">
-            Fun in the Wild
-          </h1>
-          <p className="text-xl md:text-2xl text-surface-light/90 max-w-3xl mx-auto mb-10 drop-shadow-md">
-            Discover premium camping gear, scenic Kenyan campsites, and guided outdoor experiences with Sucre Bushworks.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-16">
-            <Button size="lg" href="/shop">
-              Explore Gear
-            </Button>
-            <WhatsAppButton 
-              text="Plan on WhatsApp" 
-              message="Hello Sucre Bushworks, I would like help planning a camping trip."
-              variant="outline"
-              className="h-14 px-8 text-lg text-surface-light border-surface-light hover:bg-surface-light/20"
-            />
-          </div>
+        <div className="absolute inset-0 bg-gradient-to-t from-forest-black via-forest-black/35 to-forest-black/25" />
 
-          {/* Trust Badges */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
-            <div className="flex flex-col items-center gap-2 text-surface-light/90">
-              <Map className="w-8 h-8 text-campfire-gold" />
-              <span className="font-medium">Kenya-Focused</span>
-            </div>
-            <div className="flex flex-col items-center gap-2 text-surface-light/90">
-              <ShieldCheck className="w-8 h-8 text-campfire-gold" />
-              <span className="font-medium">Beginner Friendly</span>
-            </div>
-            <div className="flex flex-col items-center gap-2 text-surface-light/90">
-              <Compass className="w-8 h-8 text-campfire-gold" />
-              <span className="font-medium">Guided Experiences</span>
-            </div>
-            <div className="flex flex-col items-center gap-2 text-surface-light/90">
-              <MessageCircle className="w-8 h-8 text-campfire-gold" />
-              <span className="font-medium">WhatsApp Planning</span>
-            </div>
+        <div className="relative z-10 mx-auto w-full max-w-6xl px-4 text-center">
+          <p className="mb-5 text-xs font-semibold uppercase tracking-[0.3em] text-campfire-gold">
+            Kenya · Gear · Campsites · Guided trips
+          </p>
+          <h1 className="text-[clamp(4rem,13vw,11rem)] leading-[0.88] text-surface-light">
+            Fun in the <span className="text-campfire-gold">wild</span>
+          </h1>
+          <p className="mx-auto mt-6 mb-10 max-w-2xl text-lg text-surface-light/85 md:text-xl">
+            Premium camping gear, scenic Kenyan campsites and guided outdoor experiences, planned with you on WhatsApp.
+          </p>
+
+          <HeroSearch regions={regions} />
+
+          <div className="mx-auto mt-10 grid max-w-4xl grid-cols-2 gap-3 md:grid-cols-4">
+            {[
+              { icon: Map, label: "Kenya-Focused" },
+              { icon: ShieldCheck, label: "Beginner Friendly" },
+              { icon: Compass, label: "Guided Experiences" },
+              { icon: MessageCircle, label: "WhatsApp Planning" },
+            ].map(({ icon: Icon, label }) => (
+              <div
+                key={label}
+                className="flex items-center justify-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-3 text-sm font-medium text-surface-light/90 backdrop-blur"
+              >
+                <Icon className="h-4 w-4 text-campfire-gold" aria-hidden="true" />
+                {label}
+              </div>
+            ))}
           </div>
         </div>
       </section>
