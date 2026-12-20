@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { ShoppingCart, Menu } from "lucide-react";
+import { ShoppingCart } from "lucide-react";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import { useState, useEffect } from "react";
 import { useInquiry } from "@/lib/context/InquiryContext";
@@ -16,67 +16,68 @@ export function Navbar() {
     setMounted(true);
   }, []);
 
+  const links = [
+    { href: "/shop", label: "Shop gear" },
+    { href: "/campsites", label: "Campsites" },
+    { href: "/trips", label: "Guided trips" },
+    { href: "/blog", label: "Journal" },
+    { href: "/about", label: "About" },
+  ];
+
   return (
-    <header className="sticky top-4 z-50 w-full px-4 mb-4 h-20">
-      <div className="max-w-6xl mx-auto bg-forest-black/80 backdrop-blur-xl border border-white/10 shadow-[0_12px_40px_rgba(0,0,0,0.35)] rounded-full h-20 flex items-center justify-between px-8 transition-all">
-        
-        {/* Left: Logo */}
-        <Link href="/" className="flex items-center gap-4 shrink-0">
+    <header className="sticky top-3 z-50 h-[76px] w-full px-3 md:px-6">
+      <div className="mx-auto flex h-[64px] max-w-7xl items-center justify-between gap-4 rounded-full border border-black/5 bg-surface-light/90 pl-3 pr-3 shadow-[0_10px_40px_-16px_rgba(11,26,18,0.45)] backdrop-blur-xl md:pl-4">
+        <Link href="/" className="flex shrink-0 items-center gap-3" aria-label="Sucre Bushworks home">
           {!isImageError ? (
             <Image
               src="/images/sucre-bushworks-logo.png"
-              alt="Sucre Bushworks Logo"
-              width={64}
-              height={64}
-              className="h-14 w-14 md:h-16 md:w-16 object-contain"
+              alt=""
+              width={44}
+              height={44}
+              className="h-11 w-11 object-contain"
               onError={() => setIsImageError(true)}
               priority
             />
           ) : (
-            <div className="w-14 h-14 bg-jungle-green rounded-full flex items-center justify-center text-campfire-gold font-serif text-xl">
-              SB
-            </div>
+            <div className="flex h-11 w-11 items-center justify-center rounded-full bg-jungle-green font-serif text-lg text-campfire-gold">SB</div>
           )}
-          <span className="font-serif text-3xl text-surface-light hidden sm:block whitespace-nowrap">
-            Sucre Bushworks
-          </span>
+          <span className="hidden whitespace-nowrap font-serif text-xl text-forest-black sm:block">Sucre Bushworks</span>
         </Link>
 
-        {/* Center: Navigation Links */}
-        <nav className="hidden lg:flex items-center justify-center gap-8 flex-1">
-          <Link href="/" className="text-surface-light/80 hover:text-campfire-gold text-sm font-semibold uppercase tracking-wider transition-colors">Home</Link>
-          <Link href="/shop" className="text-surface-light/80 hover:text-campfire-gold text-sm font-semibold uppercase tracking-wider transition-colors">Shop Gear</Link>
-          <Link href="/campsites" className="text-surface-light/80 hover:text-campfire-gold text-sm font-semibold uppercase tracking-wider transition-colors">Campsites</Link>
-          <Link href="/trips" className="text-surface-light/80 hover:text-campfire-gold text-sm font-semibold uppercase tracking-wider transition-colors">Guided Trips</Link>
-          <Link href="/about" className="text-surface-light/80 hover:text-campfire-gold text-sm font-semibold uppercase tracking-wider transition-colors">About</Link>
-          <Link href="/contact" className="text-surface-light/80 hover:text-campfire-gold text-sm font-semibold uppercase tracking-wider transition-colors">Contact</Link>
+        <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
+          {links.map((l) => (
+            <Link
+              key={l.href}
+              href={l.href}
+              className="whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold text-text-dark/80 transition-colors hover:bg-jungle-green/8 hover:text-jungle-green"
+            >
+              {l.label}
+            </Link>
+          ))}
         </nav>
 
-        {/* Right: Actions */}
-        <div className="flex items-center gap-5 shrink-0">
-          <Link href="/cart" className="text-surface-light hover:text-campfire-gold relative p-1 transition-colors">
-            <ShoppingCart className="w-5 h-5" />
+        <div className="flex shrink-0 items-center gap-2">
+          <Link
+            href="/cart"
+            aria-label="Inquiry basket"
+            className="relative flex h-11 w-11 items-center justify-center rounded-full text-text-dark transition-colors hover:bg-jungle-green/8"
+          >
+            <ShoppingCart className="h-5 w-5" />
             {mounted && totalItems > 0 && (
-              <span className="absolute -top-1 -right-1 bg-campfire-gold text-forest-black text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center border border-white">
+              <span className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-campfire-gold px-1 text-[10px] font-bold text-forest-black">
                 {totalItems}
               </span>
             )}
           </Link>
-          
           <div className="hidden md:block">
-            <WhatsAppButton 
-              text="Plan on WhatsApp" 
+            <WhatsAppButton
+              text="Plan on WhatsApp"
               message="Hello Sucre Bushworks, I would like help planning a camping trip."
-              variant="primary" 
-              className="rounded-full px-5"
+              variant="primary"
+              className="h-11 px-5 text-sm"
             />
           </div>
-
-          <button className="lg:hidden text-surface-light p-1" aria-label="Open menu">
-            <Menu className="w-6 h-6" />
-          </button>
         </div>
-
       </div>
     </header>
   );

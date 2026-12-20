@@ -2,9 +2,8 @@
 
 import { SafeImage } from "@/components/ui/SafeImage";
 import Link from "next/link";
-import { MapPin, ShieldCheck, TreePine, ShoppingCart } from "lucide-react";
+import { MapPin, Plus, TreePine, ShieldCheck } from "lucide-react";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
-import { Badge } from "@/components/ui/Badge";
 import { useInquiry } from "@/lib/context/InquiryContext";
 
 interface CampsiteCardProps {
@@ -23,69 +22,61 @@ export function CampsiteCard({ id, slug, name, region, environmentType, image, t
 
   const handleAdd = (e: React.MouseEvent) => {
     e.preventDefault();
-    addItem({
-      id,
-      type: "campsite",
-      name,
-      image,
-    });
+    addItem({ id, type: "campsite", name, image });
   };
 
   return (
-    <div className="group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-card-hover transition-all duration-300 border border-soft-sage flex flex-col h-full">
-      <Link href={`/campsites/${slug}`} className="block relative aspect-[4/3] overflow-hidden">
+    <div className="group flex h-full flex-col rounded-3xl bg-white p-3 shadow-sm ring-1 ring-black/5 transition-shadow duration-300 hover:shadow-card-hover">
+      <Link href={`/campsites/${slug}`} className="relative block aspect-[5/4] overflow-hidden rounded-2xl bg-soft-sage">
         <SafeImage
           src={image}
           alt={name}
           fallbackName={name}
           fill
-          className="object-cover group-hover:scale-105 transition-transform duration-500"
+          sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+          className="object-cover transition-transform duration-500 group-hover:scale-105"
         />
-        <div className="absolute top-4 left-4 flex flex-col gap-2">
-          {tags.slice(0, 2).map((tag, idx) => (
-            <Badge key={idx} className="bg-surface-light/90 backdrop-blur-sm text-text-dark border-none">
+        <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
+          {tags.slice(0, 2).map((tag) => (
+            <span key={tag} className="rounded-full bg-surface-light/95 px-3 py-1 text-[11px] font-semibold text-text-dark">
               {tag}
-            </Badge>
+            </span>
           ))}
         </div>
       </Link>
-      
-      <div className="p-6 flex flex-col flex-1">
-        <Link href={`/campsites/${slug}`}>
-          <h3 className="text-2xl font-serif text-text-dark mb-2 group-hover:text-jungle-green transition-colors">{name}</h3>
-        </Link>
-        <div className="flex items-center text-outline text-sm mb-4">
-          <MapPin className="w-4 h-4 mr-1" />
-          {region}
-        </div>
-        
-        <div className="space-y-2 mb-6 flex-1">
-          {guideAvailable && (
-            <div className="flex items-center text-sm text-text-dark">
-              <ShieldCheck className="w-4 h-4 mr-2 text-moss-green" />
-              Guide Available
-            </div>
-          )}
-          <div className="flex items-center text-sm text-text-dark">
-            <TreePine className="w-4 h-4 mr-2 text-moss-green" />
-            {environmentType}
-          </div>
-        </div>
 
-        <div className="flex flex-col gap-2 mt-auto">
-          <button 
-            onClick={handleAdd}
-            className="w-full py-2.5 rounded-full border-2 border-jungle-green text-jungle-green font-medium hover:bg-jungle-green hover:text-white transition-colors flex items-center justify-center gap-2"
-          >
-            <ShoppingCart className="w-4 h-4" />
-            Add to Inquiry Basket
-          </button>
-          <WhatsAppButton 
-            text="Ask About This Campsite"
+      <div className="flex flex-1 flex-col px-3 pb-3 pt-4">
+        <Link href={`/campsites/${slug}`}>
+          <h3 className="font-serif text-2xl text-text-dark transition-colors group-hover:text-jungle-green">{name}</h3>
+        </Link>
+        <p className="mt-2 flex items-center gap-1.5 text-sm text-muted-text">
+          <MapPin className="h-4 w-4 text-outline" aria-hidden="true" />
+          {region}
+        </p>
+        <ul className="mt-3 flex flex-1 flex-wrap items-start gap-x-4 gap-y-1 text-sm text-text-dark">
+          {guideAvailable && (
+            <li className="flex items-center gap-1.5">
+              <ShieldCheck className="h-4 w-4 text-moss-green" aria-hidden="true" /> Guide available
+            </li>
+          )}
+          <li className="flex items-center gap-1.5">
+            <TreePine className="h-4 w-4 text-moss-green" aria-hidden="true" /> {environmentType}
+          </li>
+        </ul>
+        <div className="mt-5 flex gap-2">
+          <WhatsAppButton
+            text="Ask"
             message={`Hello Sucre Bushworks, I would like to ask about this campsite: ${name}.`}
-            variant="outline"
-            fullWidth
+            variant="primary"
+            className="h-10 flex-1 px-4 text-sm"
           />
+          <button
+            onClick={handleAdd}
+            className="inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-full border border-jungle-green/30 px-4 text-sm font-semibold text-jungle-green transition-colors hover:bg-jungle-green hover:text-surface-light"
+          >
+            <Plus className="h-4 w-4" aria-hidden="true" />
+            Basket
+          </button>
         </div>
       </div>
     </div>

@@ -2,9 +2,8 @@
 
 import { SafeImage } from "@/components/ui/SafeImage";
 import Link from "next/link";
-import { Clock, Map, ShoppingCart } from "lucide-react";
+import { Clock, Map, Plus } from "lucide-react";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
-import { Badge } from "@/components/ui/Badge";
 import { useInquiry } from "@/lib/context/InquiryContext";
 
 interface TripCardProps {
@@ -22,61 +21,51 @@ export function TripCard({ id, slug, name, duration, difficulty, image, destinat
 
   const handleAdd = (e: React.MouseEvent) => {
     e.preventDefault();
-    addItem({
-      id,
-      type: "trip",
-      name,
-      image,
-    });
+    addItem({ id, type: "trip", name, image });
   };
 
   return (
-    <div className="group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-card-hover transition-all duration-300 border border-soft-sage flex flex-col h-full">
-      <Link href={`/trips/${slug}`} className="block relative aspect-[4/3] overflow-hidden">
+    <div className="group flex h-full flex-col rounded-3xl bg-white p-3 shadow-sm ring-1 ring-black/5 transition-shadow duration-300 hover:shadow-card-hover">
+      <Link href={`/trips/${slug}`} className="relative block aspect-[4/3] overflow-hidden rounded-2xl bg-soft-sage">
         <SafeImage
           src={image}
           alt={name}
           fallbackName={name}
           fill
-          className="object-cover group-hover:scale-105 transition-transform duration-500"
+          sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+          className="object-cover transition-transform duration-500 group-hover:scale-105"
         />
-        <div className="absolute bottom-0 inset-x-0 h-1/2 bg-gradient-to-t from-forest-black/80 to-transparent" />
-        <div className="absolute bottom-4 left-4 right-4 text-surface-light">
-          <h3 className="text-2xl font-serif mb-1 group-hover:text-campfire-gold transition-colors">{name}</h3>
-        </div>
+        <span className="absolute left-3 top-3 rounded-full bg-surface-light/95 px-3 py-1 text-[11px] font-semibold text-text-dark">
+          {difficulty}
+        </span>
       </Link>
-      
-      <div className="p-6 flex flex-col flex-1">
-        <div className="flex items-center gap-2 mb-4">
-          <Badge variant={difficulty === "Easy" ? "success" : "warning"}>{difficulty}</Badge>
-          <Badge variant="default">Guided</Badge>
-        </div>
-        
-        <div className="grid grid-cols-2 gap-4 mb-6 flex-1 text-sm text-text-dark">
-          <div className="flex items-center">
-            <Clock className="w-4 h-4 mr-2 text-outline" />
-            {duration}
-          </div>
-          <div className="flex items-center">
-            <Map className="w-4 h-4 mr-2 text-outline" />
-            {destinationType}
-          </div>
-        </div>
 
-        <div className="flex flex-col gap-2 mt-auto">
-          <button 
-            onClick={handleAdd}
-            className="w-full py-2.5 rounded-full border-2 border-jungle-green text-jungle-green font-medium hover:bg-jungle-green hover:text-white transition-colors flex items-center justify-center gap-2"
-          >
-            <ShoppingCart className="w-4 h-4" />
-            Add to Inquiry Basket
-          </button>
-          <WhatsAppButton 
-            text="Book via WhatsApp"
+      <div className="flex flex-1 flex-col px-3 pb-3 pt-4">
+        <Link href={`/trips/${slug}`}>
+          <h3 className="font-serif text-2xl text-text-dark transition-colors group-hover:text-jungle-green">{name}</h3>
+        </Link>
+        <ul className="mt-3 flex flex-1 flex-wrap items-start gap-x-4 gap-y-1 text-sm text-muted-text">
+          <li className="flex items-center gap-1.5">
+            <Clock className="h-4 w-4 text-outline" aria-hidden="true" /> {duration}
+          </li>
+          <li className="flex items-center gap-1.5">
+            <Map className="h-4 w-4 text-outline" aria-hidden="true" /> {destinationType}
+          </li>
+        </ul>
+        <div className="mt-5 flex gap-2">
+          <WhatsAppButton
+            text="Book"
             message={`Hello Sucre Bushworks, I would like to ask about this guided experience: ${name}.`}
             variant="primary"
-            fullWidth
+            className="h-10 flex-1 px-4 text-sm"
           />
+          <button
+            onClick={handleAdd}
+            className="inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-full border border-jungle-green/30 px-4 text-sm font-semibold text-jungle-green transition-colors hover:bg-jungle-green hover:text-surface-light"
+          >
+            <Plus className="h-4 w-4" aria-hidden="true" />
+            Basket
+          </button>
         </div>
       </div>
     </div>

@@ -6,12 +6,10 @@ export interface HowItWorksStepCardProps {
 
 export function HowItWorksStepCard({ number, title, description }: HowItWorksStepCardProps) {
   return (
-    <div className="flex flex-col items-center text-center p-6 relative">
-      <div className="w-16 h-16 rounded-full bg-soft-sage flex items-center justify-center text-jungle-green font-serif text-2xl mb-6 shadow-sm">
-        {number}
-      </div>
-      <h3 className="text-xl font-serif text-text-dark mb-3">{title}</h3>
-      <p className="text-muted-text">{description}</p>
+    <div className="rounded-3xl bg-white p-7 ring-1 ring-black/5">
+      <span className="display text-5xl text-campfire-gold">{number}</span>
+      <h3 className="mt-4 font-serif text-2xl text-text-dark">{title}</h3>
+      <p className="mt-2 text-sm text-muted-text">{description}</p>
     </div>
   );
 }

@@ -1,23 +1,24 @@
 @import "tailwindcss";
 
 @theme {
-  --color-forest-black: #08170E;
-  --color-jungle-green: #123524;
+  --color-forest-black: #0B1A12;
+  --color-jungle-green: #143626;
   --color-moss-green: #3D5A40;
-  --color-warm-sand: #EDE6D3;
-  --color-soft-sage: #E4DFCF;
-  --color-surface-light: #F3F0E6;
-  --color-white: #FBF9F3;
-  --color-text-dark: #131E18;
-  --color-muted-text: #4A4F45;
-  --color-outline: #7A7D70;
+  --color-warm-sand: #E9E2D0;
+  --color-soft-sage: #E6E1D2;
+  --color-surface-light: #F4F0E6;
+  --color-white: #FBF9F4;
+  --color-text-dark: #15201A;
+  --color-muted-text: #4B5148;
+  --color-outline: #7B7F72;
   --color-campfire-gold: #E8803A;
-  --color-warm-gold: #C4621F;
+  --color-warm-gold: #CF6A24;
 
-  --font-sans: var(--font-manrope), system-ui, sans-serif;
-  --font-display: var(--font-barlow), "Arial Narrow", sans-serif;
-  --font-serif: var(--font-barlow), "Arial Narrow", sans-serif;
-  --font-accent: var(--font-dm-serif), Georgia, serif;
+  --font-sans: "Manrope Variable", system-ui, sans-serif;
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-serif: "DM Serif Display", Georgia, serif;
+
+  --shadow-card-hover: 0 18px 50px -18px rgba(20, 54, 38, 0.28);
 }
 
 @layer base {
@@ -26,45 +27,44 @@
     --foreground: var(--color-text-dark);
   }
 
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
     background-color: var(--background);
     color: var(--foreground);
     font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-display);
-    text-transform: uppercase;
-    letter-spacing: 0.01em;
-    line-height: 1.02;
-    font-weight: 700;
+    font-family: var(--font-serif);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.005em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-campfire-gold);
+    outline-offset: 3px;
   }
 }
 
-/* Every element that used the old serif now uses the condensed display face */
-.font-serif {
+/* Condensed caps: hero + section headings only */
+.display {
+  font-family: var(--font-display);
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.01em;
-  font-weight: 700;
-}
-
-.font-accent {
-  font-family: var(--font-accent);
-  text-transform: none;
-  font-weight: 400;
-  letter-spacing: 0;
-}
-
-/* Contour-line texture used behind dark sections */
-.bg-topo {
-  background-image: radial-gradient(circle at 20% 20%, rgba(243, 240, 230, 0.06) 0 1px, transparent 1px),
-    repeating-radial-gradient(circle at 70% 30%, transparent 0 22px, rgba(243, 240, 230, 0.05) 22px 23px);
-  background-size: 22px 22px, 100% 100%;
+  line-height: 0.95;
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
