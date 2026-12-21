@@ -132,7 +132,7 @@ export default function Home() {
 
           <div className="mt-20 md:mt-28">
             <h3 className="display mb-10 text-3xl md:text-4xl">Picked for Kenyan conditions</h3>
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+            <div className="-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-2 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:px-0 lg:grid-cols-3 lg:gap-8 [&::-webkit-scrollbar]:hidden [&>*]:w-[72%] [&>*]:shrink-0 [&>*]:snap-start sm:[&>*]:w-auto">
               {gear.slice(0, 3).map((item) => (
                 <ProductCard key={item.id} {...item} />
               ))}

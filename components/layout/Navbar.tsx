@@ -40,7 +40,7 @@ export function Navbar() {
                 href={l.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "flex min-h-11 items-center rounded-full px-4 text-[15px] font-semibold transition-colors hover:bg-jungle-green/10",
+                  "flex min-h-11 items-center whitespace-nowrap rounded-full px-3 text-[15px] font-semibold transition-colors hover:bg-jungle-green/10 xl:px-4",
                   active ? "text-jungle-green underline decoration-campfire-gold decoration-2 underline-offset-[10px]" : "text-text-dark/85"
                 )}
               >

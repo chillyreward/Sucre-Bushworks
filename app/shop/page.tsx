@@ -68,7 +68,7 @@ export default async function ShopPage({
             <Link href="/shop" className="mt-6 inline-flex h-12 items-center rounded-full bg-jungle-green px-8 font-semibold text-surface-light">Show all gear</Link>
           </div>
         ) : (
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:gap-8 xl:grid-cols-3">
+          <div className="grid grid-cols-2 gap-3 sm:gap-6 md:gap-8 xl:grid-cols-3">
             {filteredGear.map((item) => (
               <ProductCard key={item.id} {...item} />
             ))}

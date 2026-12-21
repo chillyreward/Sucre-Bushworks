@@ -24,35 +24,36 @@ export function ProductCard({ id, slug, name, image, category, summary }: Produc
   };
 
   return (
-    <div className="group flex h-full flex-col rounded-3xl bg-white p-4 shadow-sm ring-1 ring-black/5 transition-shadow duration-300 hover:shadow-card-hover">
-      <Link href={`/shop/${slug}`} className="relative block aspect-[4/3] overflow-hidden rounded-2xl bg-soft-sage">
+    <div className="group flex h-full flex-col rounded-2xl bg-white p-2 shadow-sm sm:rounded-3xl sm:p-4 ring-1 ring-black/5 transition-shadow duration-300 hover:shadow-card-hover">
+      <Link href={`/shop/${slug}`} className="relative block aspect-square overflow-hidden rounded-xl bg-soft-sage sm:aspect-[4/3] sm:rounded-2xl">
         <SafeImage
           src={image}
           alt={name}
           fallbackName={name}
           fill
-          sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+          sizes="(min-width: 1280px) 30vw, 50vw"
           className="object-cover transition-transform duration-500 group-hover:scale-105"
         />
-        <span className="absolute left-3 top-3 rounded-full bg-surface-light/95 px-3 py-1 text-xs font-semibold text-text-dark">
+        <span className="absolute left-2 top-2 hidden rounded-full bg-surface-light/95 px-3 py-1 text-xs font-semibold text-text-dark sm:left-3 sm:top-3 sm:inline-block">
           {category}
         </span>
       </Link>
-      <div className="flex flex-1 flex-col px-2 pb-2 pt-6">
+      <div className="flex flex-1 flex-col px-1 pb-1 pt-3 sm:px-2 sm:pb-2 sm:pt-6">
         <Link href={`/shop/${slug}`}>
-          <h3 className="line-clamp-1 font-serif text-2xl text-text-dark transition-colors group-hover:text-jungle-green">{name}</h3>
+          <h3 className="line-clamp-2 font-serif text-lg leading-tight text-text-dark sm:line-clamp-1 sm:text-2xl transition-colors group-hover:text-jungle-green">{name}</h3>
         </Link>
-        <p className="mt-2 line-clamp-2 flex-1 text-[15px] leading-relaxed text-muted-text">{summary}</p>
-        <div className="mt-6 flex gap-3">
+        <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-muted-text sm:mt-2 sm:text-[15px]">{summary}</p>
+        <div className="mt-auto flex flex-col gap-2 pt-4 sm:flex-row sm:gap-3 sm:pt-6">
           <WhatsAppButton
             text="Ask"
             message={`Hello Sucre Bushworks, I would like to ask about this camping gear: ${name}`}
             variant="primary"
-            className="h-11 flex-1 px-4 text-[15px]"
+            className="h-11 w-full px-4 text-[15px] sm:flex-1"
           />
           <button
             onClick={handleAdd}
-            className="inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-full border border-jungle-green/30 px-4 text-sm font-semibold text-jungle-green transition-colors hover:bg-jungle-green hover:text-surface-light"
+            aria-label={`Add ${name} to the basket`}
+            className="inline-flex h-11 w-full items-center sm:flex-1 justify-center gap-1.5 rounded-full border border-jungle-green/30 px-4 text-sm font-semibold text-jungle-green transition-colors hover:bg-jungle-green hover:text-surface-light"
           >
             <Plus className="h-4 w-4" aria-hidden="true" />
             Basket
