@@ -89,7 +89,7 @@ export default function CartPage() {
                   <SafeImage src={item.image} alt={item.name} fallbackName={item.name} fill className="object-cover" />
                 </div>
                 <div className="flex-1">
-                  <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-outline mb-1">
+                  <div className="flex items-center gap-2 text-xs font-semibold text-outline mb-1">
                     {getIconForType(item.type)} {item.type}
                   </div>
                   <h3 className="font-serif text-xl text-forest-black group-hover:text-jungle-green transition-colors">

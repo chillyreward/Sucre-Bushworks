@@ -11,7 +11,7 @@ export default function PrivacyPolicyPage() {
       
       <div className="container mx-auto px-4 mt-16 max-w-4xl">
         <div className="bg-white p-10 md:p-16 rounded-3xl border border-soft-sage shadow-sm prose prose-lg prose-green mx-auto">
-          <p className="text-sm font-semibold uppercase tracking-wider text-outline mb-8">Last Updated: May 8, 2026</p>
+          <p className="text-sm font-semibold text-outline mb-8">Last Updated: May 8, 2026</p>
           
           <h2 className="text-3xl font-serif text-forest-black mt-8 mb-4">1. Information We Collect</h2>
           <p className="text-text-dark leading-relaxed">

@@ -13,9 +13,10 @@
   --color-outline: #7B7F72;
   --color-campfire-gold: #E8803A;
   --color-warm-gold: #CF6A24;
+  --color-ember: #A24E17;
 
   --font-sans: "Manrope Variable", system-ui, sans-serif;
-  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-display: var(--font-serif);
   --font-serif: "DM Serif Display", Georgia, serif;
 
   --shadow-card-hover: 0 18px 50px -18px rgba(20, 54, 38, 0.28);
@@ -54,13 +55,13 @@
   }
 }
 
-/* Condensed caps: hero + section headings only */
+/* Headings: DM Serif Display in sentence case */
 .display {
-  font-family: var(--font-display);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.01em;
-  line-height: 0.95;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.04;
+  text-wrap: balance;
 }
 
 @media (prefers-reduced-motion: reduce) {

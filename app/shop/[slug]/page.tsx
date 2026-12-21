@@ -60,7 +60,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
         <div className="flex flex-col">
           <div className="mb-6">
             <div className="flex items-center gap-3 mb-3">
-              <p className="text-sm font-semibold text-jungle-green uppercase tracking-wider">{product.category}</p>
+              <p className="text-sm font-semibold text-jungle-green">{product.category}</p>
               {product.badge && <Badge variant="success">{product.badge}</Badge>}
             </div>
             <h1 className="text-4xl md:text-5xl font-serif text-forest-black mb-4">{product.name}</h1>
@@ -155,7 +155,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
                   <SafeImage src={item.image} alt={item.name} fallbackName={item.name} fill className="object-cover group-hover:scale-105 transition-transform duration-500" />
                 </div>
                 <h4 className="font-serif text-lg text-text-dark group-hover:text-jungle-green transition-colors line-clamp-1">{item.name}</h4>
-                <p className="text-sm text-outline uppercase tracking-wider mt-1">{item.category}</p>
+                <p className="text-sm text-outline mt-1">{item.category}</p>
               </Link>
             ))}
           </div>

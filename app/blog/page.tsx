@@ -20,7 +20,7 @@ export default function BlogPage() {
                 <SafeImage src={post.image} alt={post.title} fallbackName={post.title} fill className="object-cover group-hover:scale-105 transition-transform duration-500" />
               </div>
               <div className="p-8 flex flex-col flex-1">
-                <span className="text-xs font-semibold text-outline uppercase tracking-wider mb-3">{post.category}</span>
+                <span className="text-xs font-semibold text-outline mb-3">{post.category}</span>
                 <h3 className="text-2xl font-serif text-text-dark mb-4 group-hover:text-jungle-green transition-colors leading-tight">{post.title}</h3>
                 <p className="text-outline text-sm mb-6 flex-1 line-clamp-3 leading-relaxed">{post.excerpt}</p>
                 <div className="flex items-center justify-between text-xs text-outline font-medium mt-auto pt-4 border-t border-soft-sage">

@@ -3,243 +3,104 @@ import { SafeImage } from "@/components/ui/SafeImage";
 import { Button } from "@/components/ui/Button";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import { SectionHeader } from "@/components/ui/SectionHeader";
-import { CampsiteCard } from "@/components/cards/CampsiteCard";
 import { ProductCard } from "@/components/cards/ProductCard";
-import { TripCard } from "@/components/cards/TripCard";
-import { HowItWorksStepCard } from "@/components/cards/HowItWorksStepCard";
 import { HeroSearch } from "@/components/ui/HeroSearch";
-import { Map, ShieldCheck, Compass, MessageCircle, ArrowUpRight } from "lucide-react";
 
-// Data imports
 import { campsites } from "@/lib/data/campsites";
-import { gear } from "@/lib/data/gear";
+import { gear, GEAR_CATEGORIES } from "@/lib/data/gear";
 import { trips } from "@/lib/data/trips";
 import { blogPosts } from "@/lib/data/blog";
 
-const gearCategories = [
-  { name: "Tents & Shelter", image: "/images/categories/tents-shelter.jpg", slug: "tents" },
-  { name: "Sleeping Gear", image: "/images/categories/sleeping-gear.jpg", slug: "sleeping" },
-  { name: "Cooking Gear", image: "/images/categories/cooking-gear.jpg", slug: "cooking" },
-  { name: "Lighting & Power", image: "/images/categories/lighting-power.jpg", slug: "lighting" },
-  { name: "Bags & Storage", image: "/images/categories/bags-storage.jpg", slug: "bags" },
-  { name: "Safety & Survival", image: "/images/categories/safety-survival.jpg", slug: "safety" },
-  { name: "Camp Furniture", image: "/images/categories/camp-furniture.jpg", slug: "furniture" },
-  { name: "Water & Hydration", image: "/images/categories/water-hydration.jpg", slug: "hydration" },
-];
-
 const wrap = "mx-auto w-full max-w-7xl px-4 md:px-8";
+const slugOf = (name: string) => name.toLowerCase().replace(/ & /g, "-").replace(/ /g, "-");
 
-function SectionRow({
-  eyebrow,
-  title,
-  description,
-  href,
-  hrefLabel,
-}: {
-  eyebrow: string;
-  title: string;
-  description: string;
-  href: string;
-  hrefLabel: string;
-}) {
-  return (
-    <div className="mb-10 flex flex-col justify-between gap-5 md:mb-12 md:flex-row md:items-end">
-      <SectionHeader eyebrow={eyebrow} title={title} description={description} className="mb-0 md:mb-0" />
-      <Link
-        href={href}
-        className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-full border border-jungle-green/25 px-5 py-2.5 text-sm font-semibold text-jungle-green transition-colors hover:bg-jungle-green hover:text-surface-light md:self-auto"
-      >
-        {hrefLabel}
-        <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-      </Link>
-    </div>
-  );
-}
+const categoryImages: Record<string, string> = {
+  "Tents & Shelter": "/images/categories/tents-shelter.jpg",
+  "Sleeping Gear": "/images/categories/sleeping-gear.jpg",
+  "Cooking Gear": "/images/categories/cooking-gear.jpg",
+  "Lighting & Power": "/images/categories/lighting-power.jpg",
+  "Bags & Storage": "/images/categories/bags-storage.jpg",
+  "Safety & Survival": "/images/categories/safety-survival.jpg",
+  "Camp Furniture": "/images/categories/camp-furniture.jpg",
+  "Water & Hydration": "/images/categories/water-hydration.jpg",
+};
+
+const linkCls = "font-semibold text-jungle-green underline decoration-campfire-gold decoration-2 underline-offset-[6px] hover:text-moss-green";
 
 export default function Home() {
   const regions = Array.from(new Set(campsites.map((c) => c.region || "Other")));
+  const [featuredCamp, ...otherCamps] = campsites.slice(0, 4);
+  const nextTrip = trips[0];
+  const [featuredPost, ...otherPosts] = blogPosts.slice(0, 3);
+  const categories = GEAR_CATEGORIES.filter((c) => categoryImages[c]);
 
   return (
     <div className="flex w-full flex-col">
-      {/* 1. Hero */}
-      <section className="relative -mt-[76px] flex min-h-[min(900px,100svh)] w-full flex-col justify-end overflow-hidden bg-forest-black">
-        <SafeImage
-          src="/images/hero/fun-in-the-wild.jpg"
-          alt="A tent glowing at golden hour in the Kenyan wilderness"
-          fallbackName="Sucre Bushworks"
-          fill
-          className="object-cover"
-          priority
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-forest-black/90 via-forest-black/30 to-forest-black/30" />
-
-        <div className={`${wrap} relative z-10 pb-10 pt-40 md:pb-14`}>
-          <p className="mb-4 text-xs font-bold uppercase tracking-[0.25em] text-campfire-gold">
-            Gear · Campsites · Guided trips · Kenya
-          </p>
-          <h1 className="display max-w-4xl text-[clamp(3.25rem,9vw,7rem)] text-surface-light">
-            Fun in the <span className="text-campfire-gold">wild</span>
-          </h1>
-          <p className="mt-5 max-w-xl text-base text-surface-light/85 md:text-lg">
-            Premium camping gear, scenic Kenyan campsites and guided outdoor experiences, planned with you on WhatsApp.
-          </p>
-          <div className="mt-8 md:mt-10">
-            <HeroSearch regions={regions} />
+      {/* Hero */}
+      <section className="bg-surface-light">
+        <div className={`${wrap} grid items-center gap-10 py-12 md:py-20 lg:grid-cols-[1.05fr_1fr] lg:gap-20`}>
+          <div>
+            <p className="mb-5 text-lg font-semibold text-ember">Camping in Kenya, planned with you</p>
+            <h1 className="display text-[clamp(3.5rem,9vw,7.5rem)] text-forest-black">
+              Fun in the <em className="text-ember">wild</em>
+            </h1>
+            <p className="mt-7 max-w-lg text-lg leading-relaxed text-muted-text md:text-xl">
+              Camping gear, campsites from the Rift Valley to Mount Kenya, and guided trips. Tell us what you have in mind on WhatsApp and we will plan it together.
+            </p>
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+              <Button href="/campsites" size="lg">Find a campsite</Button>
+              <Button href="/shop" size="lg" variant="outline">Browse gear</Button>
+            </div>
           </div>
-        </div>
-      </section>
 
-      {/* Trust strip */}
-      <section className="border-b border-black/5 bg-surface-light">
-        <ul className={`${wrap} grid grid-cols-2 gap-x-6 gap-y-4 py-6 md:grid-cols-4`}>
-          {[
-            { icon: Map, label: "Kenya-focused" },
-            { icon: ShieldCheck, label: "Beginner friendly" },
-            { icon: Compass, label: "Guided experiences" },
-            { icon: MessageCircle, label: "WhatsApp planning" },
-          ].map(({ icon: Icon, label }) => (
-            <li key={label} className="flex items-center gap-3 text-sm font-semibold text-text-dark">
-              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-jungle-green text-campfire-gold">
-                <Icon className="h-5 w-5" aria-hidden="true" />
-              </span>
-              {label}
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      {/* 2. Categories */}
-      <section className="py-20 md:py-28">
-        <div className={wrap}>
-          <SectionRow
-            eyebrow="Shop"
-            title="Everything for a night out"
-            description="Find the gear you need for a comfortable stay in the wild."
-            href="/shop"
-            hrefLabel="Shop all gear"
-          />
-          <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
-            {gearCategories.map((cat) => (
-              <Link
-                href={`/shop?category=${cat.slug}`}
-                key={cat.slug}
-                className="group relative block aspect-[4/5] overflow-hidden rounded-3xl bg-soft-sage"
-              >
-                <SafeImage
-                  src={cat.image}
-                  alt=""
-                  fallbackName={cat.name}
-                  fill
-                  sizes="(min-width: 768px) 25vw, 50vw"
-                  className="object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-forest-black/70 via-transparent to-transparent" />
-                <span className="absolute bottom-3 left-3 right-3 rounded-full bg-surface-light/95 px-4 py-2 text-sm font-semibold text-text-dark">
-                  {cat.name}
-                </span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 3. Featured gear */}
-      <section className="bg-warm-sand py-20 md:py-28">
-        <div className={wrap}>
-          <SectionRow
-            eyebrow="Featured gear"
-            title="Picked for Kenyan conditions"
-            description="Top-rated equipment, curated by people who camp here."
-            href="/shop"
-            hrefLabel="View all gear"
-          />
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {gear.slice(0, 4).map((item) => (
-              <ProductCard key={item.id} {...item} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 4. Campsites */}
-      <section className="py-20 md:py-28">
-        <div className={wrap}>
-          <SectionRow
-            eyebrow="Campsites"
-            title="Kenya's best campsites"
-            description="Handpicked locations from the Rift Valley to Mount Kenya."
-            href="/campsites"
-            hrefLabel="View all campsites"
-          />
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {campsites.slice(0, 3).map((camp) => (
-              <CampsiteCard key={camp.id} {...camp} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 5. Guided trips (dark) */}
-      <section className="bg-forest-black py-20 text-surface-light md:py-28">
-        <div className={wrap}>
-          <div className="mb-10 flex flex-col justify-between gap-5 md:mb-12 md:flex-row md:items-end">
-            <div>
-              <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-campfire-gold">Guided trips</p>
-              <h2 className="display text-4xl md:text-5xl lg:text-6xl">Go with a guide</h2>
-              <p className="mt-4 max-w-xl text-base text-surface-light/70 md:text-lg">
-                Fully planned adventures led by people who know the ground.
-              </p>
+          <div className="relative">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-soft-sage sm:aspect-[5/5] lg:aspect-[4/5]">
+              <SafeImage
+                src="/images/hero/fun-in-the-wild.jpg"
+                alt="A canvas tent glowing at golden hour on the Kenyan plains"
+                fallbackName="Sucre Bushworks"
+                fill
+                sizes="(min-width: 1024px) 45vw, 100vw"
+                className="object-cover"
+                priority
+              />
             </div>
             <Link
-              href="/trips"
-              className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-full border border-white/25 px-5 py-2.5 text-sm font-semibold transition-colors hover:bg-surface-light hover:text-forest-black md:self-auto"
+              href={`/trips/${nextTrip.slug}`}
+              className="absolute -bottom-6 left-4 right-4 rounded-2xl bg-jungle-green p-5 text-surface-light shadow-card-hover transition-colors hover:bg-forest-black sm:left-auto sm:right-8 sm:max-w-xs md:p-6"
             >
-              Browse all trips
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              <span className="text-sm font-medium text-surface-light/70">Guided trip</span>
+              <span className="mt-1 block font-serif text-2xl leading-tight">{nextTrip.title}</span>
+              <span className="mt-2 block text-[15px] text-surface-light/80">{nextTrip.durationLabel} · {nextTrip.difficulty}</span>
             </Link>
-          </div>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {trips.slice(0, 4).map((trip) => (
-              <TripCard key={trip.id} {...trip} name={trip.title} duration={trip.durationLabel} />
-            ))}
           </div>
         </div>
       </section>
 
-      {/* 6. Journal */}
+      {/* Search band */}
+      <section className="mt-10 bg-forest-black py-10 md:mt-16 md:py-14" aria-label="Find a trip">
+        <div className={`${wrap} grid items-center gap-6 lg:grid-cols-[1fr_2fr] lg:gap-12`}>
+          <h2 className="display text-3xl text-surface-light md:text-4xl">Where to next?</h2>
+          <HeroSearch regions={regions} />
+        </div>
+      </section>
+
+      {/* Three ways in */}
       <section className="py-20 md:py-28">
         <div className={wrap}>
-          <SectionRow
-            eyebrow="Journal"
-            title="Outdoor tips and guides"
-            description="Read up before your next trip."
-            href="/blog"
-            hrefLabel="All articles"
-          />
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-            {blogPosts.slice(0, 3).map((post) => (
-              <Link
-                href={`/blog/${post.slug}`}
-                key={post.id}
-                className="group flex flex-col rounded-3xl bg-white p-3 shadow-sm ring-1 ring-black/5 transition-shadow hover:shadow-card-hover"
-              >
-                <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-soft-sage">
-                  <SafeImage
-                    src={post.image}
-                    alt=""
-                    fallbackName={post.title}
-                    fill
-                    sizes="(min-width: 768px) 33vw, 100vw"
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                </div>
-                <div className="flex flex-1 flex-col px-3 pb-3 pt-5">
-                  <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-warm-gold">{post.category}</span>
-                  <h3 className="mt-2 font-serif text-2xl text-text-dark transition-colors group-hover:text-jungle-green">{post.title}</h3>
-                  <p className="mt-2 line-clamp-2 text-sm text-muted-text">{post.excerpt}</p>
-                  <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-jungle-green">
-                    Read more <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                  </span>
+          <SectionHeader title="Start with what you need" description="Most people begin with a place to sleep. Pick a way in and we will take it from there." />
+          <div className="grid gap-6 lg:grid-cols-12 lg:grid-rows-2">
+            {[
+              { href: "/campsites", title: "Campsites", text: `${campsites.length} places across Kenya, with notes on who each one suits.`, img: "/images/hero/campsites.jpg", cls: "lg:col-span-7 lg:row-span-2 min-h-[420px] lg:min-h-[640px]" },
+              { href: "/shop", title: "Camping gear", text: "Tents, sleeping bags, cooking kits and the small things you forget.", img: "/images/hero/shop-gear.jpg", cls: "lg:col-span-5 min-h-[300px]" },
+              { href: "/trips", title: "Guided trips", text: "Planned routes with someone who knows the ground.", img: "/images/hero/guided-trips.jpg", cls: "lg:col-span-5 min-h-[300px]" },
+            ].map((p) => (
+              <Link key={p.href} href={p.href} className={`group relative flex overflow-hidden rounded-[2rem] bg-forest-black ${p.cls}`}>
+                <SafeImage src={p.img} alt="" fallbackName={p.title} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
+                <div className="absolute inset-0 bg-gradient-to-t from-forest-black/85 via-forest-black/20 to-transparent" />
+                <div className="relative mt-auto p-7 md:p-10">
+                  <h3 className="font-serif text-3xl text-surface-light md:text-4xl">{p.title}</h3>
+                  <p className="mt-2 max-w-sm text-base leading-relaxed text-surface-light/85">{p.text}</p>
                 </div>
               </Link>
             ))}
@@ -247,44 +108,153 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 7. How it works */}
+      {/* Gear by need + featured */}
       <section className="bg-warm-sand py-20 md:py-28">
         <div className={wrap}>
-          <SectionHeader eyebrow="How it works" title="Four steps to the bush" />
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <HowItWorksStepCard number="01" title="Explore" description="Browse curated campsites and guided trips across Kenya." />
-            <HowItWorksStepCard number="02" title="Add to basket" description="Add the gear or experiences you like to your inquiry basket." />
-            <HowItWorksStepCard number="03" title="Send inquiry" description="Send your selection to us directly on WhatsApp." />
-            <HowItWorksStepCard number="04" title="Plan and enjoy" description="We finalise the details together, then you enjoy the wild." />
+          <div className="grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
+            <div>
+              <SectionHeader title="Gear for a night out" description="Start from the job you need done, not a catalogue." className="md:mb-8" />
+              <Link href="/shop" className={linkCls}>See all gear</Link>
+            </div>
+            <ul className="grid gap-x-10 sm:grid-cols-2">
+              {categories.map((name) => (
+                <li key={name}>
+                  <Link href={`/shop?category=${slugOf(name)}`} className="group flex min-h-20 items-center gap-4 border-b border-black/10 py-3">
+                    <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl bg-soft-sage">
+                      <SafeImage src={categoryImages[name]} alt="" fallbackName={name} fill sizes="56px" className="object-cover" />
+                    </span>
+                    <span className="font-serif text-xl text-text-dark group-hover:text-jungle-green group-hover:underline group-hover:decoration-campfire-gold group-hover:decoration-2 group-hover:underline-offset-4">{name}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="mt-20 md:mt-28">
+            <h3 className="display mb-10 text-3xl md:text-4xl">Picked for Kenyan conditions</h3>
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+              {gear.slice(0, 3).map((item) => (
+                <ProductCard key={item.id} {...item} />
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 8. Final CTA */}
-      <section className="px-3 pb-3 pt-3 md:px-6 md:pb-6">
-        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[32px] bg-forest-black px-6 py-20 text-center text-surface-light md:py-28">
-          <div className="absolute inset-0 opacity-30">
-            <SafeImage src="/images/hero/campsites.jpg" alt="" fallbackName="" fill className="object-cover" />
-          </div>
-          <div className="absolute inset-0 bg-gradient-to-t from-forest-black via-forest-black/60 to-forest-black/40" />
-          <div className="relative z-10">
-            <h2 className="display text-4xl md:text-6xl">Ready for your next wild escape?</h2>
-            <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-              <WhatsAppButton
-                text="Chat on WhatsApp"
-                message="Hello Sucre Bushworks, I'm ready to plan my escape!"
-                size="lg"
-                className="h-12 text-base"
-              />
-              <Button
-                size="lg"
-                variant="outline"
-                className="h-12 border-surface-light/60 text-base text-surface-light hover:bg-surface-light/10"
-                href="/shop"
-              >
-                Browse gear
-              </Button>
+      {/* Campsites */}
+      <section className="py-20 md:py-28">
+        <div className={wrap}>
+          <SectionHeader title="Campsites worth the drive" description="From the Rift Valley to Mount Kenya." />
+          <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
+            <Link href={`/campsites/${featuredCamp.slug}`} className="group lg:col-span-7">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] bg-soft-sage">
+                <SafeImage src={featuredCamp.image} alt={featuredCamp.name} fallbackName={featuredCamp.name} fill sizes="(min-width: 1024px) 55vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
+              </div>
+              <h3 className="mt-6 font-serif text-3xl text-text-dark group-hover:text-jungle-green md:text-4xl">{featuredCamp.name}</h3>
+              <p className="mt-1 text-base font-semibold text-ember">{featuredCamp.region} · {featuredCamp.environmentType}</p>
+              <p className="mt-3 max-w-xl text-lg leading-relaxed text-muted-text">{featuredCamp.summary}</p>
+            </Link>
+            <div className="flex flex-col lg:col-span-5">
+              {otherCamps.map((c) => (
+                <Link key={c.id} href={`/campsites/${c.slug}`} className="group grid grid-cols-[112px_1fr] gap-5 border-b border-black/10 py-6 first:pt-0 sm:grid-cols-[140px_1fr]">
+                  <span className="relative aspect-square overflow-hidden rounded-2xl bg-soft-sage">
+                    <SafeImage src={c.image} alt="" fallbackName={c.name} fill sizes="140px" className="object-cover" />
+                  </span>
+                  <span>
+                    <span className="block font-serif text-2xl leading-tight text-text-dark group-hover:text-jungle-green">{c.name}</span>
+                    <span className="mt-1 block text-[15px] font-semibold text-ember">{c.region}</span>
+                    <span className="mt-2 line-clamp-2 block text-[15px] leading-relaxed text-muted-text">{c.summary}</span>
+                  </span>
+                </Link>
+              ))}
+              <Link href="/campsites" className={`${linkCls} mt-8 self-start`}>See all {campsites.length} campsites</Link>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Guided trips */}
+      <section className="bg-forest-black py-20 text-surface-light md:py-28">
+        <div className={wrap}>
+          <SectionHeader invert title="Go with a guide" description="Planned routes, led by people who know the ground." />
+          <ul>
+            {trips.slice(0, 4).map((t) => (
+              <li key={t.id}>
+                <Link href={`/trips/${t.slug}`} className="group grid items-center gap-5 border-t border-white/15 py-7 sm:grid-cols-[200px_1fr] md:grid-cols-[240px_1fr_auto] md:gap-10">
+                  <span className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-jungle-green">
+                    <SafeImage src={t.image} alt="" fallbackName={t.title} fill sizes="240px" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+                  </span>
+                  <span>
+                    <span className="block font-serif text-2xl text-surface-light group-hover:text-campfire-gold md:text-3xl">{t.title}</span>
+                    <span className="mt-2 line-clamp-2 block max-w-xl text-base leading-relaxed text-surface-light/70">{t.summary}</span>
+                  </span>
+                  <span className="text-base font-semibold text-surface-light/85 md:text-right">
+                    {t.durationLabel}
+                    <span className="block font-normal text-surface-light/60">{t.difficulty}</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <Link href="/trips" className="mt-6 inline-block font-semibold text-campfire-gold underline decoration-2 underline-offset-[6px] hover:text-surface-light">See all guided trips</Link>
+        </div>
+      </section>
+
+      {/* Journal */}
+      <section className="py-20 md:py-28">
+        <div className={wrap}>
+          <SectionHeader title="From the journal" description="Read up before your next trip." />
+          <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
+            <Link href={`/blog/${featuredPost.slug}`} className="group lg:col-span-7">
+              <div className="relative aspect-[16/10] overflow-hidden rounded-[2rem] bg-soft-sage">
+                <SafeImage src={featuredPost.image} alt="" fallbackName={featuredPost.title} fill sizes="(min-width: 1024px) 55vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
+              </div>
+              <p className="mt-6 text-base font-semibold text-ember">{featuredPost.category} · {featuredPost.readTime}</p>
+              <h3 className="mt-1 font-serif text-3xl text-text-dark group-hover:text-jungle-green md:text-4xl">{featuredPost.title}</h3>
+              <p className="mt-3 max-w-xl text-lg leading-relaxed text-muted-text">{featuredPost.excerpt}</p>
+            </Link>
+            <div className="flex flex-col lg:col-span-5">
+              {otherPosts.map((p) => (
+                <Link key={p.id} href={`/blog/${p.slug}`} className="group border-b border-black/10 py-7 first:pt-0">
+                  <p className="text-base font-semibold text-ember">{p.category} · {p.readTime}</p>
+                  <h3 className="mt-1 font-serif text-2xl text-text-dark group-hover:text-jungle-green md:text-3xl">{p.title}</h3>
+                  <p className="mt-2 line-clamp-2 text-[15px] leading-relaxed text-muted-text">{p.excerpt}</p>
+                </Link>
+              ))}
+              <Link href="/blog" className={`${linkCls} mt-8 self-start`}>Read the journal</Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* How it works */}
+      <section className="bg-warm-sand py-20 md:py-28">
+        <div className={`${wrap} grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:gap-20`}>
+          <SectionHeader title="How planning works" description="No checkout, no card details on this site. You send us a message and we sort the rest out together." className="md:mb-0" />
+          <dl className="divide-y divide-black/10 border-y border-black/10">
+            {[
+              ["Look around.", "Browse campsites, guided trips and gear."],
+              ["Fill your basket.", "Add whatever you like. Nothing is charged."],
+              ["Send it on WhatsApp.", "Your list goes to us as one message."],
+              ["We plan it with you.", "We confirm availability, details and costs, then you go camping."],
+            ].map(([lead, rest]) => (
+              <div key={lead} className="grid gap-1 py-6 sm:grid-cols-[220px_1fr] sm:gap-8">
+                <dt className="font-serif text-2xl text-text-dark">{lead}</dt>
+                <dd className="text-lg leading-relaxed text-muted-text">{rest}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="px-4 py-16 md:px-8 md:py-24">
+        <div className="mx-auto max-w-7xl rounded-[2rem] bg-jungle-green px-6 py-16 text-center text-surface-light md:py-24">
+          <h2 className="display mx-auto max-w-3xl text-4xl md:text-6xl">Ready for your next wild escape?</h2>
+          <p className="mx-auto mt-5 max-w-lg text-lg text-surface-light/80">Tell us where you are thinking of and how many of you are going.</p>
+          <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
+            <WhatsAppButton text="Chat on WhatsApp" message="Hello Sucre Bushworks, I'm ready to plan my escape!" size="lg" className="h-14 text-lg" />
+            <Button size="lg" variant="outline" className="border-surface-light/60 text-surface-light hover:bg-surface-light/10" href="/shop">Browse gear</Button>
           </div>
         </div>
       </section>

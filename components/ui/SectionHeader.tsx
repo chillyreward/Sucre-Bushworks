@@ -6,17 +6,18 @@ interface SectionHeaderProps {
   eyebrow?: string;
   className?: string;
   center?: boolean;
+  invert?: boolean;
 }
 
-export function SectionHeader({ title, description, eyebrow, className, center = false }: SectionHeaderProps) {
+export function SectionHeader({ title, description, eyebrow, className, center = false, invert = false }: SectionHeaderProps) {
   return (
-    <div className={cn("mb-10 md:mb-12", { "text-center": center }, className)}>
+    <div className={cn("mb-10 md:mb-14", { "text-center": center }, className)}>
       {eyebrow && (
-        <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-warm-gold">{eyebrow}</p>
+        <p className={cn("mb-3 text-base font-semibold", invert ? "text-campfire-gold" : "text-ember")}>{eyebrow}</p>
       )}
-      <h2 className="display text-4xl text-text-dark md:text-5xl lg:text-6xl">{title}</h2>
+      <h2 className={cn("display text-4xl md:text-5xl lg:text-6xl", invert ? "text-surface-light" : "text-text-dark")}>{title}</h2>
       {description && (
-        <p className={cn("mt-4 max-w-xl text-base text-muted-text md:text-lg", { "mx-auto": center })}>
+        <p className={cn("mt-5 max-w-xl text-lg leading-relaxed", invert ? "text-surface-light/75" : "text-muted-text", { "mx-auto": center })}>
           {description}
         </p>
       )}

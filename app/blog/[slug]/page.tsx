@@ -22,7 +22,7 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ slu
             <Link href="/blog" className="inline-flex items-center text-surface-light/80 hover:text-white text-sm font-medium mb-8 transition-colors">
               <ArrowLeft className="w-4 h-4 mr-2" /> Back to Guides
             </Link>
-            <span className="text-sm font-bold text-campfire-gold uppercase tracking-widest mb-6 block">{post.category}</span>
+            <span className="text-sm font-bold text-campfire-gold mb-6 block">{post.category}</span>
             <h1 className="text-5xl md:text-7xl font-serif text-surface-light mb-8 drop-shadow-lg leading-tight">{post.title}</h1>
             <div className="flex items-center justify-center gap-6 text-surface-light/90 text-sm font-medium tracking-wide">
               <span>{post.date}</span>

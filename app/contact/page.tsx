@@ -25,7 +25,7 @@ export default function ContactPage() {
                 <Phone className="w-6 h-6" />
               </div>
               <div>
-                <p className="text-sm text-outline font-semibold uppercase tracking-wider mb-1">WhatsApp & Call</p>
+                <p className="text-sm text-outline font-semibold mb-1">WhatsApp & Call</p>
                 <p className="text-xl font-serif text-forest-black">+254 711 529 659</p>
               </div>
             </div>
@@ -35,7 +35,7 @@ export default function ContactPage() {
                 <Mail className="w-6 h-6" />
               </div>
               <div>
-                <p className="text-sm text-outline font-semibold uppercase tracking-wider mb-1">Email</p>
+                <p className="text-sm text-outline font-semibold mb-1">Email</p>
                 <p className="text-xl font-serif text-forest-black">hello@sucrebushworks.co.ke</p>
               </div>
             </div>
@@ -45,7 +45,7 @@ export default function ContactPage() {
                 <MapPin className="w-6 h-6" />
               </div>
               <div>
-                <p className="text-sm text-outline font-semibold uppercase tracking-wider mb-1">Location</p>
+                <p className="text-sm text-outline font-semibold mb-1">Location</p>
                 <p className="text-xl font-serif text-forest-black">Nairobi, Kenya</p>
               </div>
             </div>
@@ -69,20 +69,20 @@ export default function ContactPage() {
           <form className="space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="space-y-2">
-                <label className="text-sm font-semibold uppercase tracking-wider text-text-dark">First Name</label>
+                <label className="text-sm font-semibold text-text-dark">First Name</label>
                 <input type="text" className="w-full bg-surface-light border border-soft-sage rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-jungle-green/50" />
               </div>
               <div className="space-y-2">
-                <label className="text-sm font-semibold uppercase tracking-wider text-text-dark">Last Name</label>
+                <label className="text-sm font-semibold text-text-dark">Last Name</label>
                 <input type="text" className="w-full bg-surface-light border border-soft-sage rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-jungle-green/50" />
               </div>
             </div>
             <div className="space-y-2">
-              <label className="text-sm font-semibold uppercase tracking-wider text-text-dark">Email Address</label>
+              <label className="text-sm font-semibold text-text-dark">Email Address</label>
               <input type="email" className="w-full bg-surface-light border border-soft-sage rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-jungle-green/50" />
             </div>
             <div className="space-y-2">
-              <label className="text-sm font-semibold uppercase tracking-wider text-text-dark">Subject</label>
+              <label className="text-sm font-semibold text-text-dark">Subject</label>
               <select className="w-full bg-surface-light border border-soft-sage text-text-dark rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-jungle-green/50 appearance-none cursor-pointer">
                 <option>General Inquiry</option>
                 <option>Custom Trip Planning</option>
@@ -91,7 +91,7 @@ export default function ContactPage() {
               </select>
             </div>
             <div className="space-y-2">
-              <label className="text-sm font-semibold uppercase tracking-wider text-text-dark">Message</label>
+              <label className="text-sm font-semibold text-text-dark">Message</label>
               <textarea rows={5} className="w-full bg-surface-light border border-soft-sage rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-jungle-green/50" />
             </div>
             <Button size="lg" className="w-full">Send Message</Button>

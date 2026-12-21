@@ -26,7 +26,7 @@ export function CampsiteCard({ id, slug, name, region, environmentType, image, t
   };
 
   return (
-    <div className="group flex h-full flex-col rounded-3xl bg-white p-3 shadow-sm ring-1 ring-black/5 transition-shadow duration-300 hover:shadow-card-hover">
+    <div className="group flex h-full flex-col rounded-3xl bg-white p-4 shadow-sm ring-1 ring-black/5 transition-shadow duration-300 hover:shadow-card-hover">
       <Link href={`/campsites/${slug}`} className="relative block aspect-[5/4] overflow-hidden rounded-2xl bg-soft-sage">
         <SafeImage
           src={image}
@@ -38,14 +38,14 @@ export function CampsiteCard({ id, slug, name, region, environmentType, image, t
         />
         <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
           {tags.slice(0, 2).map((tag) => (
-            <span key={tag} className="rounded-full bg-surface-light/95 px-3 py-1 text-[11px] font-semibold text-text-dark">
+            <span key={tag} className="rounded-full bg-surface-light/95 px-3 py-1 text-xs font-semibold text-text-dark">
               {tag}
             </span>
           ))}
         </div>
       </Link>
 
-      <div className="flex flex-1 flex-col px-3 pb-3 pt-4">
+      <div className="flex flex-1 flex-col px-2 pb-2 pt-6">
         <Link href={`/campsites/${slug}`}>
           <h3 className="font-serif text-2xl text-text-dark transition-colors group-hover:text-jungle-green">{name}</h3>
         </Link>
@@ -63,12 +63,12 @@ export function CampsiteCard({ id, slug, name, region, environmentType, image, t
             <TreePine className="h-4 w-4 text-moss-green" aria-hidden="true" /> {environmentType}
           </li>
         </ul>
-        <div className="mt-5 flex gap-2">
+        <div className="mt-6 flex gap-3">
           <WhatsAppButton
             text="Ask"
             message={`Hello Sucre Bushworks, I would like to ask about this campsite: ${name}.`}
             variant="primary"
-            className="h-10 flex-1 px-4 text-sm"
+            className="h-11 flex-1 px-4 text-[15px]"
           />
           <button
             onClick={handleAdd}

@@ -22,12 +22,12 @@ export default function LoginPage() {
         
         <form className="space-y-6 text-left">
           <div className="space-y-2">
-            <label className="text-sm font-semibold uppercase tracking-wider text-text-dark">Email Address</label>
+            <label className="text-sm font-semibold text-text-dark">Email Address</label>
             <input type="email" className="w-full bg-surface-light border border-soft-sage rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-jungle-green/50 transition-shadow" placeholder="you@example.com" />
           </div>
           <div className="space-y-2">
             <div className="flex justify-between items-baseline">
-              <label className="text-sm font-semibold uppercase tracking-wider text-text-dark">Password</label>
+              <label className="text-sm font-semibold text-text-dark">Password</label>
               <Link href="#" className="text-xs text-jungle-green font-medium hover:underline">Forgot password?</Link>
             </div>
             <input type="password" className="w-full bg-surface-light border border-soft-sage rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-jungle-green/50 transition-shadow" placeholder="••••••••" />

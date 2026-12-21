@@ -2,80 +2,65 @@
 
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { ShoppingCart } from "lucide-react";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import { useState, useEffect } from "react";
 import { useInquiry } from "@/lib/context/InquiryContext";
+import { cn } from "@/lib/utils";
+
+const links = [
+  { href: "/shop", label: "Gear" },
+  { href: "/campsites", label: "Campsites" },
+  { href: "/trips", label: "Guided trips" },
+  { href: "/blog", label: "Journal" },
+  { href: "/about", label: "About" },
+];
 
 export function Navbar() {
-  const [isImageError, setIsImageError] = useState(false);
   const { totalItems } = useInquiry();
+  const pathname = usePathname();
   const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  const links = [
-    { href: "/shop", label: "Shop gear" },
-    { href: "/campsites", label: "Campsites" },
-    { href: "/trips", label: "Guided trips" },
-    { href: "/blog", label: "Journal" },
-    { href: "/about", label: "About" },
-  ];
+  useEffect(() => setMounted(true), []);
 
   return (
-    <header className="sticky top-3 z-50 h-[76px] w-full px-3 md:px-6">
-      <div className="mx-auto flex h-[64px] max-w-7xl items-center justify-between gap-4 rounded-full border border-black/5 bg-surface-light/90 pl-3 pr-3 shadow-[0_10px_40px_-16px_rgba(11,26,18,0.45)] backdrop-blur-xl md:pl-4">
+    <header className="sticky top-0 z-50 w-full border-b border-black/10 bg-surface-light/95 backdrop-blur-md">
+      <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-6 px-4 md:px-8">
         <Link href="/" className="flex shrink-0 items-center gap-3" aria-label="Sucre Bushworks home">
-          {!isImageError ? (
-            <Image
-              src="/images/sucre-bushworks-logo.png"
-              alt=""
-              width={44}
-              height={44}
-              className="h-11 w-11 object-contain"
-              onError={() => setIsImageError(true)}
-              priority
-            />
-          ) : (
-            <div className="flex h-11 w-11 items-center justify-center rounded-full bg-jungle-green font-serif text-lg text-campfire-gold">SB</div>
-          )}
-          <span className="hidden whitespace-nowrap font-serif text-xl text-forest-black sm:block">Sucre Bushworks</span>
+          <Image src="/images/sucre-badge.png" alt="" width={48} height={48} className="h-12 w-12 object-contain" priority />
+          <span className="font-serif text-xl leading-none text-forest-black md:text-2xl">Sucre Bushworks</span>
         </Link>
 
         <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
-          {links.map((l) => (
-            <Link
-              key={l.href}
-              href={l.href}
-              className="whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold text-text-dark/80 transition-colors hover:bg-jungle-green/8 hover:text-jungle-green"
-            >
-              {l.label}
-            </Link>
-          ))}
+          {links.map((l) => {
+            const active = pathname === l.href || pathname.startsWith(l.href + "/");
+            return (
+              <Link
+                key={l.href}
+                href={l.href}
+                aria-current={active ? "page" : undefined}
+                className={cn(
+                  "flex min-h-11 items-center rounded-full px-4 text-[15px] font-semibold transition-colors hover:bg-jungle-green/10",
+                  active ? "text-jungle-green underline decoration-campfire-gold decoration-2 underline-offset-[10px]" : "text-text-dark/85"
+                )}
+              >
+                {l.label}
+              </Link>
+            );
+          })}
         </nav>
 
         <div className="flex shrink-0 items-center gap-2">
-          <Link
-            href="/cart"
-            aria-label="Inquiry basket"
-            className="relative flex h-11 w-11 items-center justify-center rounded-full text-text-dark transition-colors hover:bg-jungle-green/8"
-          >
+          <Link href="/cart" aria-label="Inquiry basket" className="relative flex h-11 w-11 items-center justify-center rounded-full text-text-dark transition-colors hover:bg-jungle-green/10">
             <ShoppingCart className="h-5 w-5" />
             {mounted && totalItems > 0 && (
-              <span className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-campfire-gold px-1 text-[10px] font-bold text-forest-black">
+              <span className="absolute right-0.5 top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-campfire-gold px-1 text-[11px] font-bold text-forest-black">
                 {totalItems}
               </span>
             )}
           </Link>
           <div className="hidden md:block">
-            <WhatsAppButton
-              text="Plan on WhatsApp"
-              message="Hello Sucre Bushworks, I would like help planning a camping trip."
-              variant="primary"
-              className="h-11 px-5 text-sm"
-            />
+            <WhatsAppButton text="Plan on WhatsApp" message="Hello Sucre Bushworks, I would like help planning a camping trip." variant="primary" className="h-11 px-5 text-[15px]" />
           </div>
         </div>
       </div>

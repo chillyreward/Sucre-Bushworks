@@ -1,6 +1,7 @@
 import { PageHero } from "@/components/ui/PageHero";
 import { TripCard } from "@/components/cards/TripCard";
-import { trips, TRIP_FILTERS } from "@/lib/data/trips";
+import { FilterPills } from "@/components/ui/FilterPills";
+import { trips } from "@/lib/data/trips";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { SearchBar } from "@/components/ui/SearchBar";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
@@ -32,69 +33,45 @@ export default async function TripsPage({
   return (
     <div className="flex flex-col w-full bg-surface-light min-h-screen pb-24">
       <PageHero 
-        title="Guided Wild Experiences" 
-        description="Expert-led expeditions into Kenya's most iconic landscapes. We handle the logistics, you live the adventure."
+        title="Guided trips" 
+        description="Planned routes into some of Kenya's best country, led by people who know it."
         backgroundImage="/images/hero/guided-trips.jpg"
       />
       
-      <div className="container mx-auto px-4 mt-12 flex flex-col lg:flex-row gap-10">
-        {/* Filters Sidebar */}
-        <aside className="w-full lg:w-72 shrink-0 space-y-8 bg-white p-6 rounded-3xl border border-soft-sage h-fit sticky top-28">
-          <h3 className="font-serif text-2xl text-forest-black mb-6">Explore By</h3>
-          
-          <div className="space-y-6">
-            <h4 className="font-semibold text-text-dark text-sm uppercase tracking-wider mb-2">Search</h4>
-            <Suspense fallback={<div className="h-10 w-full bg-surface-light animate-pulse rounded-xl" />}>
-              <SearchBar placeholder="Search trips..." />
+      <div className="mx-auto w-full max-w-7xl px-4 py-12 md:px-8 md:py-16">
+        <div className="mb-10 space-y-6">
+          <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+            <Suspense fallback={<div className="h-12 w-full animate-pulse rounded-2xl bg-white md:max-w-md" />}>
+              <SearchBar placeholder="Search trips" className="w-full md:max-w-md" />
             </Suspense>
+            <p className="text-base text-muted-text">{filteredTrips.length} {filteredTrips.length === 1 ? "trip" : "trips"}</p>
           </div>
-
-          <div className="space-y-6 pt-6 border-t border-soft-sage">
-            <h4 className="font-semibold text-text-dark text-sm uppercase tracking-wider mb-2">Difficulty</h4>
-            <ul className="space-y-2">
-              {["All", "Easy", "Moderate", "Challenging"].map((diff) => (
-                <li key={diff}>
-                  <Link 
-                    href={diff === "All" ? "/trips" : `/trips?difficulty=${diff}`}
-                    className={`block py-1 hover:text-jungle-green transition-colors ${(!activeDifficulty && diff === "All") || activeDifficulty === diff ? "text-jungle-green font-bold" : "text-outline"}`}
-                  >
-                    {diff}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="space-y-4 pt-6 border-t border-soft-sage">
-            <h4 className="font-semibold text-text-dark text-sm uppercase tracking-wider mb-2">Tags</h4>
-            {TRIP_FILTERS.slice(0, 8).map((filter, idx) => (
-              <label key={idx} className="flex items-center gap-3 text-sm text-text-dark cursor-pointer group">
-                <input type="checkbox" className="w-5 h-5 rounded border-soft-sage text-jungle-green focus:ring-jungle-green/50 cursor-pointer" /> 
-                <span className="group-hover:text-jungle-green transition-colors">{filter}</span>
-              </label>
-            ))}
-          </div>
-        </aside>
-
-        <div className="flex-1">
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-            {filteredTrips.map((trip) => (
-              // Note: trip.title is passed as name to match TripCardProps
-              <TripCard key={trip.id} {...trip} name={trip.title} duration={trip.durationLabel} />
-            ))}
-          </div>
+          <FilterPills
+            label="Difficulty"
+            items={["All", "Easy", "Moderate", "Challenging"].map((d) => ({
+              label: d === "All" ? "Any difficulty" : d,
+              href: d === "All" ? "/trips" : `/trips?difficulty=${d}`,
+              active: (!activeDifficulty && d === "All") || activeDifficulty === d,
+            }))}
+          />
+        </div>
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8 xl:grid-cols-3">
+          {filteredTrips.map((trip) => (
+            <TripCard key={trip.id} {...trip} name={trip.title} duration={trip.durationLabel} />
+          ))}
         </div>
       </div>
 
-      <div className="container mx-auto px-4 mt-32">
+      <div className="mx-auto mt-12 w-full max-w-7xl px-4 md:px-8">
         <div className="bg-forest-black text-surface-light rounded-3xl p-10 md:p-16 text-center shadow-card-hover relative overflow-hidden">
           <div className="absolute top-0 left-0 w-64 h-64 bg-jungle-green rounded-full blur-3xl opacity-30 -translate-x-1/2 -translate-y-1/2" />
           <div className="absolute bottom-0 right-0 w-64 h-64 bg-campfire-gold rounded-full blur-3xl opacity-10 translate-x-1/2 translate-y-1/2" />
           
           <div className="relative z-10 max-w-2xl mx-auto">
-            <SectionHeader 
-              title="Want a Custom Itinerary?" 
-              description="Looking for a tailored experience? Let's build a trip around your specific interests, dates, and group size."
+            <SectionHeader
+              invert
+              title="Want a trip built around you?" 
+              description="Tell us your dates, group size and what you enjoy, and we will plan around it."
               center
               className="mb-8"
             />

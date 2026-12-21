@@ -19,7 +19,7 @@ export function Footer() {
           <div className="space-y-6 lg:col-span-2">
             <div className="flex items-center gap-4">
               <Image 
-                src="/images/sucre-bushworks-logo.png" 
+                src="/images/sucre-badge.png" 
                 alt="Sucre Bushworks Logo" 
                 width={56} 
                 height={56} 
@@ -27,7 +27,7 @@ export function Footer() {
               />
               <div>
                 <h3 className="font-serif text-2xl text-campfire-gold mb-1">Sucre Bushworks</h3>
-                <p className="text-soft-sage text-sm uppercase tracking-wider">Fun in the Wild</p>
+                <p className="text-soft-sage text-base">Fun in the wild</p>
               </div>
             </div>
             <p className="text-surface-light/80 text-sm leading-relaxed max-w-sm">

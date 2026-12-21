@@ -25,7 +25,7 @@ export function TripCard({ id, slug, name, duration, difficulty, image, destinat
   };
 
   return (
-    <div className="group flex h-full flex-col rounded-3xl bg-white p-3 shadow-sm ring-1 ring-black/5 transition-shadow duration-300 hover:shadow-card-hover">
+    <div className="group flex h-full flex-col rounded-3xl bg-white p-4 shadow-sm ring-1 ring-black/5 transition-shadow duration-300 hover:shadow-card-hover">
       <Link href={`/trips/${slug}`} className="relative block aspect-[4/3] overflow-hidden rounded-2xl bg-soft-sage">
         <SafeImage
           src={image}
@@ -35,12 +35,12 @@ export function TripCard({ id, slug, name, duration, difficulty, image, destinat
           sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
           className="object-cover transition-transform duration-500 group-hover:scale-105"
         />
-        <span className="absolute left-3 top-3 rounded-full bg-surface-light/95 px-3 py-1 text-[11px] font-semibold text-text-dark">
+        <span className="absolute left-3 top-3 rounded-full bg-surface-light/95 px-3 py-1 text-xs font-semibold text-text-dark">
           {difficulty}
         </span>
       </Link>
 
-      <div className="flex flex-1 flex-col px-3 pb-3 pt-4">
+      <div className="flex flex-1 flex-col px-2 pb-2 pt-6">
         <Link href={`/trips/${slug}`}>
           <h3 className="font-serif text-2xl text-text-dark transition-colors group-hover:text-jungle-green">{name}</h3>
         </Link>
@@ -52,12 +52,12 @@ export function TripCard({ id, slug, name, duration, difficulty, image, destinat
             <Map className="h-4 w-4 text-outline" aria-hidden="true" /> {destinationType}
           </li>
         </ul>
-        <div className="mt-5 flex gap-2">
+        <div className="mt-6 flex gap-3">
           <WhatsAppButton
             text="Book"
             message={`Hello Sucre Bushworks, I would like to ask about this guided experience: ${name}.`}
             variant="primary"
-            className="h-10 flex-1 px-4 text-sm"
+            className="h-11 flex-1 px-4 text-[15px]"
           />
           <button
             onClick={handleAdd}
