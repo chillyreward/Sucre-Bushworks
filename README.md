@@ -26,7 +26,7 @@ The website for **Sucre Bushworks**, a Kenyan camping outfit: camping gear to hi
 
 ## Editing
 
-Gear, campsites, trips and journal posts are plain TypeScript arrays in `lib/data/`. Add an item with a unique `slug`, and its page is generated. Images live in `public/images/`. The planning plan for photos is in `IMAGE_ASSET_GENERATION_PLAN.md` and `IMAGE_PROMPTS.md`.
+Gear, campsites, trips and journal posts are plain TypeScript arrays in `lib/data/`. Add an item with a unique `slug`, and its page is generated. Images live in `public/images/`. The plan for the photos is in `IMAGE_ASSET_GENERATION_PLAN.md` and `IMAGE_PROMPTS.md`.
 
 ## Design
 
